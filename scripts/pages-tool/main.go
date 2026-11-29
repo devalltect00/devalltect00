@@ -118,12 +118,12 @@ func execute(args []string, get func(string) string, output io.Writer) error {
 	return nil
 }
 
-// main emits only a constant diagnostic, never paths, capabilities or upstream bodies.
+// main emits a fixed diagnostic and optional closed phase, never paths, capabilities or upstream bodies.
 func main() {
-	if execute(os.Args[1:], os.Getenv, os.Stdout) != nil {
-		diagnostic := errInvalid
+	if err := execute(os.Args[1:], os.Getenv, os.Stdout); err != nil {
+		diagnostic := errInvalid.Error()
 		if len(os.Args) > 1 && (os.Args[1] == "deploy-local" || os.Args[1] == "deploy-workflow") {
-			diagnostic = errReceiver
+			diagnostic = deploymentFailureDiagnostic(err)
 		}
 		fmt.Fprintln(os.Stderr, diagnostic)
 		os.Exit(1)

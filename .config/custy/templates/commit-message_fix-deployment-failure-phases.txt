@@ -1,0 +1,16 @@
+fix(publishing): verify separate recovery identity without Pages authority
+
+- Preserve the finite safe deployment CLI failure phases and hide raw upstream errors.
+- Add an optional default-off diagnostic proof input to the identity-only workflow without Pages write permissions.
+- Keep fresh JWTs in memory, use only the fixed CMS HTTPS endpoint and retain a non-permission receipt.
+- Reject stale workflow context, disabled scope, substituted claims and malformed receipts before publication.
+- Add pure regression tests to the normal validation command and document unchanged deployment gates.
+
+Tag: none
+Phase: local bounded recovery identity; no hosted permission, dispatch or publication enabled
+
+Tags:
+- Type: #fix, #security
+- Platform: #golang, #python, #github
+- Content: #publishing, #authentication, #observability, #tests, #documentation
+- Delivery: #checkpoint, #untagged

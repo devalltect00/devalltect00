@@ -15,7 +15,7 @@ test("identity preflight rejects stale context and never reports runtime credent
       "-s",
       "scripts/testing",
       "-p",
-      "test_oidc_preflight.py",
+      "test_oidc*.py",
     ],
     {
       cwd: fileURLToPath(new URL("../../../", import.meta.url)),

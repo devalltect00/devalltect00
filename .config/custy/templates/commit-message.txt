@@ -1,17 +1,16 @@
-fix(publishing): handle job-assigned GitHub OIDC bootstrap hosts
+fix(publishing): verify separate recovery identity without Pages authority
 
-- Add an explicit protected-policy option for bounded numbered GitHub East US hosts.
-- Preserve exact-origin legacy behavior and reject alternate hosts, ports and query overrides.
-- Validate runtime context and bootstrap metadata before reading the runner credential.
-- Retain independent CMS signed identity, artifact pins and one-use publishing authority.
-- Cover observed hosts, substitutions, source guards and protected policy file handling.
-- Document fresh identity evidence and the separate hosted adoption gates.
+- Preserve the finite safe deployment CLI failure phases and hide raw upstream errors.
+- Add an optional default-off diagnostic proof input to the identity-only workflow without Pages write permissions.
+- Keep fresh JWTs in memory, use only the fixed CMS HTTPS endpoint and retain a non-permission receipt.
+- Reject stale workflow context, disabled scope, substituted claims and malformed receipts before publication.
+- Add pure regression tests to the normal validation command and document unchanged deployment gates.
 
 Tag: none
-Phase: Astro bootstrap compatibility repair; exact-source CI and hosted adoption pending
+Phase: local bounded recovery identity; no hosted permission, dispatch or publication enabled
 
 Tags:
-- Type: #fix, #publishing
-- Platform: #golang, #astro, #github
-- Content: #security, #compatibility, #tests, #documentation
+- Type: #fix, #security
+- Platform: #golang, #python, #github
+- Content: #publishing, #authentication, #observability, #tests, #documentation
 - Delivery: #checkpoint, #untagged

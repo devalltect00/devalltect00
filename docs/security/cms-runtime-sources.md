@@ -49,3 +49,15 @@ signed-issuer/key/subject/audience/source/run policy and one-use SQL fences rema
 The mode broadens only the reviewed first-party bootstrap transport host set.
 The 1..999 bound is a local restriction, not a vendor compatibility guarantee.
 No hosted policy, admission, artifact, credential or database change is claimed.
+
+## Closed command failure phases
+
+The CLI entrypoint now preserves only these existing source-defined diagnostic
+phases: ARTIFACT_ACQUISITION, RUNTIME_CLIENTS, OIDC_ISSUANCE,
+RECEIVER_AUTHORIZATION, WRITE_ADMISSION, PAGES_CREATE, REPORT_IDENTITY and
+OPERATION_REPORT. An unrecognized/wrapped/upstream string remains the constant
+failure. Tests cover all phases, arbitrary errors and credential canaries. No
+raw error, JWT, capability, URL query or response body is reflected. This changes
+observability only; it grants no permission, retry or admission. Go tests/vet and
+full homepage validation passed locally; exact new source CI/hosted adoption are
+not claimed. The current live deployment remains on hold.

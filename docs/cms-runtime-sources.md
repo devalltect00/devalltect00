@@ -101,3 +101,15 @@ without embedding credentials or uploading a binary. Final changed-source redact
 secret scans, installed Custy validation, formatting, whitespace and local-link/XML
 checks passed for both development repositories. Both diagram pages were rendered
 and visually reviewed. Exact committed-source CI and hosted adoption remain pending.
+
+## Closed command failure phases
+
+The CLI entrypoint now preserves only these existing source-defined diagnostic
+phases: ARTIFACT_ACQUISITION, RUNTIME_CLIENTS, OIDC_ISSUANCE,
+RECEIVER_AUTHORIZATION, WRITE_ADMISSION, PAGES_CREATE, REPORT_IDENTITY and
+OPERATION_REPORT. An unrecognized/wrapped/upstream string remains the constant
+failure. Tests cover all phases, arbitrary errors and credential canaries. No
+raw error, JWT, capability, URL query or response body is reflected. This changes
+observability only; it grants no permission, retry or admission. Go tests/vet and
+full homepage validation passed locally; exact new source CI/hosted adoption are
+not claimed. The current live deployment remains on hold.

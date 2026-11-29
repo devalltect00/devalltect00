@@ -149,3 +149,23 @@ Safe logs use constant event names and identifiers: `astro.deployment_configured
 include completion, reconciled receipts and retirement. Never log raw provider
 errors, request archives, policy blobs or token material. Use release/attempt and
 request-reference IDs to correlate an incident with the preserved evidence.
+
+## Optional cryptographic recovery diagnostic
+
+The identity-only workflow optionally accepts an exact `recovery_release_id`.
+It still has only contents-read/id-token-write permissions, never Pages write.
+`HOMEPAGE_CMS_RECOVERY_PROOF_ENABLED` must explicitly equal `true`; otherwise a
+requested recovery proof fails before reading credentials. The helper
+`scripts/content/oidc-recovery-proof.py` uses a fresh in-memory JWT and the fixed
+CMS HTTPS origin, with no redirects, proxy, retries or raw error output. Its
+exclusive runner-temp receipt contains only scope, ID, run, expiry and
+`authorization:false`. It cannot grant a deployment or complete any job.
+
+The private CMS separately verifies the real RSA signature and current exact
+provider run/source. Its optional scope/migration and Owner allowance are not
+installed by pushing this public workflow. The previous three claims and
+staging budget remain retained. Ordinary deployment tokens cannot substitute
+for diagnostic-purpose tokens, or vice versa. Existing metadata reports still
+say `signature_verified:false`; that historical observation is not upgraded by
+this separate signed check. Both hosted writer switches remain off pending the
+reviewed one-shot recovery handoff.

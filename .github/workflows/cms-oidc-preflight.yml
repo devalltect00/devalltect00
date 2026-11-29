@@ -8,6 +8,10 @@ on:
         description: Exact reviewed main-branch source commit
         required: true
         type: string
+      recovery_release_id:
+        description: Optional exact release for separately enabled private cryptographic diagnostic
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -24,6 +28,8 @@ jobs:
       id-token: write
     env:
       ASTRO_EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
+      ASTRO_RECOVERY_RELEASE_ID: ${{ inputs.recovery_release_id }}
+      ASTRO_RECOVERY_PROOF_ENABLED: ${{ vars.HOMEPAGE_CMS_RECOVERY_PROOF_ENABLED }}
     steps:
       - name: Check reviewed source before checkout
         shell: bash
@@ -44,5 +50,16 @@ jobs:
         with:
           name: astro-cms-oidc-preflight-${{ github.run_id }}
           path: ${{ runner.temp }}/astro-oidc-preflight.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Verify optional private cryptographic identity without deployment
+        if: ${{ inputs.recovery_release_id != '' }}
+        run: python3 scripts/content/oidc-recovery-proof.py
+      - name: Retain non-permission identity receipt
+        if: ${{ inputs.recovery_release_id != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: astro-recovery-identity-${{ github.run_id }}
+          path: ${{ runner.temp }}/astro-recovery-identity.json
           if-no-files-found: error
           retention-days: 1

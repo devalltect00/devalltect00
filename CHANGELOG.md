@@ -12,6 +12,56 @@ https://github.com/devalltect00/devalltect00.github.io/compare/v1.0.0...HEAD
 **Release**
 Unreleased
 
+### 🐛 Bug Fixes
+
+#### Ops
+
+- Pin the Pages tool to Go 1.27.4 while preserving its existing race and vulnerability CI gates.
+- Add a separate main-only identity metadata workflow without Pages-write or CMS authority.
+- Reject stale contexts and ambiguous metadata without exposing runtime capabilities or JWTs.
+- Run the Python security cases through the existing repository validation command.
+- Document exact source/policy setup and preserve the current public site until verified rollout.
+
+#### Publishing
+
+- Add an explicit protected-policy option for bounded numbered GitHub East US hosts.
+- Preserve exact-origin legacy behavior and reject alternate hosts, ports and query overrides.
+- Validate runtime context and bootstrap metadata before reading the runner credential.
+- Retain independent CMS signed identity, artifact pins and one-use publishing authority.
+- Cover observed hosts, substitutions, source guards and protected policy file handling.
+- Document fresh identity evidence and the separate hosted adoption gates.
+- Accept strict bounded optional count metadata without weakening token or duplicate checks.
+- Bind original build source and reviewed executable source to separate protected policy pins.
+- Preserve complete artifact validation and one-use receiver/Pages authority.
+- Add closed failure phases, boolean-only identity diagnostics and bounded acknowledgement settling.
+- Cover split runtime exchange, workflow substitutions and canonical cross-stack requests.
+- Share provider-token header validation across staging, acquisition and Pages creation.
+- Support modern longer installation credentials without decoding their claims.
+- Preserve finite size, injection rejection, fixed origins and existing authorization fences.
+- Add synthetic format, boundary and three-client regression coverage.
+- Document local verification and the separate guarded hosted source-repin requirement.
+- Preserve the finite safe deployment CLI failure phases and hide raw upstream errors.
+- Add an optional default-off diagnostic proof input to the identity-only workflow without Pages write permissions.
+- Keep fresh JWTs in memory, use only the fixed CMS HTTPS endpoint and retain a non-permission receipt.
+- Reject stale workflow context, disabled scope, substituted claims and malformed receipts before publication.
+- Add pure regression tests to the normal validation command and document unchanged deployment gates.
+
+#### Security
+
+- Pin the repository's reviewed immutable subject and independently compare owner and runner claims.
+- Emit only fixed diagnostic codes without JWTs, claim values or upstream errors.
+- Extend pure Python regressions for foreign and legacy subjects and no-leak failures.
+- Document new-source first-attempt execution and synchronize the editable diagram.
+- Keep Pages writes and CMS authorization outside the bootstrap workflow.
+
+#### Ui
+
+- Keep project cards and CTA rows in normal column flow with explicit spacing.
+- Preserve bilingual content, technology labels, themes and exact CMS proof fields.
+- Reproduce the old overlap with the four-card editorial preview.
+- Add long-copy and twenty-tag geometry checks to the existing compiled browser proof.
+- Verify responsive layouts and accessibility without deployment or provider changes.
+
 ### ✨ Features
 
 #### Content
@@ -57,6 +107,11 @@ Unreleased
 
 #### Publishing
 
+- Gate main first-attempt deployment on separately reviewed policy and exact source pins.
+- Acquire exact candidate/upload archives and verify complete bytes before OIDC and one-shot Pages authority.
+- Preserve authored mode while disabled and prevent competing authored deployment during CMS mode.
+- Test provenance, byte corruption and actual pre-checkout guard rejection paths.
+- Document CMS completion/recovery, synchronized diagrams, local acceptance and unexecuted hosted rollout.
 - Require explicit opt-in, reviewed policy hash and exact bounded local artifacts.
 - Reject ambiguous flags, policy substitution and unsafe file inputs before runtime work.
 - Route to the guarded runtime and emit only constant outcome diagnostics.
@@ -86,11 +141,6 @@ Unreleased
 - Add credential-free Go CI, hostile protocol/archive/context and executable workflow guard tests.
 - Verify genuine private/public repacks through independent complete Node TAR checks.
 - Keep authenticated CMS coordination and actual deployment/completion as future gates.
-- Gate main first-attempt deployment on separately reviewed policy and exact source pins.
-- Acquire exact candidate/upload archives and verify complete bytes before OIDC and one-shot Pages authority.
-- Preserve authored mode while disabled and prevent competing authored deployment during CMS mode.
-- Test provenance, byte corruption and actual pre-checkout guard rejection paths.
-- Document CMS completion/recovery, synchronized diagrams, local acceptance and unexecuted hosted rollout.
 
 ### 📚 Documentation
 
@@ -151,7 +201,7 @@ Unreleased
 
 **Tags**
 
-feature • docs • tests • publishing
+feature • bugfix • docs • tests • publishing
 
 ## v1.0.0 (2026-09-26)
 

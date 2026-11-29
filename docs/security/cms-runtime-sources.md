@@ -37,3 +37,15 @@ Changed-source redacted secret scans, both Custy messages, formatting/whitespace
 link/XML checks passed. Linux/amd64 API/CLI builds passed; no binaries were uploaded.
 No fresh history scan is implied: this action created no source commit. The native
 diagram was visually corrected to keep arrows clear of text, then re-exported.
+
+## Follow-up bootstrap transport repair
+
+The fresh identity-only run observed numbered host3 while the prior protected
+policy pinned host1. The [explicit regional policy](../cms-oidc-bootstrap.md)
+keeps exact-origin legacy behavior and bounds the opt-in GitHub East US host family.
+Tests cover destination/port/userinfo/query substitution and repeated runtime
+source guards before credentials. TLS, no redirects/proxies, the independent CMS
+signed-issuer/key/subject/audience/source/run policy and one-use SQL fences remain.
+The mode broadens only the reviewed first-party bootstrap transport host set.
+The 1..999 bound is a local restriction, not a vendor compatibility guarantee.
+No hosted policy, admission, artifact, credential or database change is claimed.

@@ -7,6 +7,11 @@ deployment prerequisites; their dated evidence remains historical. Source and
 local tests do not prove a hosted rollout. No repository variable, environment,
 live credential or hosted workflow was enabled during this development work.
 
+The legacy `issuer_origin` policy field selects a bootstrap transport destination,
+not the JWT signed issuer. The explicit regional option and review requirements
+are documented in [job-assigned OIDC hosts](cms-oidc-bootstrap.md). Existing exact
+origins remain exact; no hosted policy is changed by adding local support.
+
 ## Components and authority
 
 The Owner uses Releases → selected Astro candidate → verified Pages upload →

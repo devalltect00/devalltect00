@@ -27,6 +27,10 @@ and original archive evidence are never relabeled. Explicit same-source request
 fields, malformed commits, omitted split policy and runtime/artifact substitutions
 fail closed. Old parsers refuse the new field instead of treating it as authority.
 
+See [the job-assigned bootstrap host repair](cms-oidc-bootstrap.md) for the separately
+opt-in transport policy required after the fresh identity check. It does not change
+the CMS signed-token issuer or approve a publishing attempt.
+
 ## OIDC response compatibility and diagnostics
 
 The issuance parser requires one bounded compact value, permits optional integer

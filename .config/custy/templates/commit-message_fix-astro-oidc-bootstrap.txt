@@ -1,0 +1,17 @@
+fix(publishing): handle job-assigned GitHub OIDC bootstrap hosts
+
+- Add an explicit protected-policy option for bounded numbered GitHub East US hosts.
+- Preserve exact-origin legacy behavior and reject alternate hosts, ports and query overrides.
+- Validate runtime context and bootstrap metadata before reading the runner credential.
+- Retain independent CMS signed identity, artifact pins and one-use publishing authority.
+- Cover observed hosts, substitutions, source guards and protected policy file handling.
+- Document fresh identity evidence and the separate hosted adoption gates.
+
+Tag: none
+Phase: Astro bootstrap compatibility repair; exact-source CI and hosted adoption pending
+
+Tags:
+- Type: #fix, #publishing
+- Platform: #golang, #astro, #github
+- Content: #security, #compatibility, #tests, #documentation
+- Delivery: #checkpoint, #untagged

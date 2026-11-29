@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// workflowOIDC pins a reviewed issuance origin, runtime endpoint and explicit audience.
+// workflowOIDC binds a reviewed exact origin or explicit regional bootstrap policy, a job-owned endpoint and audience.
 // Two lifetime attempts cover initial authorization and report acquisition; no retry or cache is implicit.
 type workflowOIDC struct {
 	endpoint, credential string
@@ -26,13 +26,18 @@ type workflowOIDC struct {
 }
 
 // newWorkflowOIDC checks nonsecret deployment context before reading runner-only OIDC variables.
-// origin is protected reviewed configuration, never derived from the endpoint or public dispatch input.
+// origin is protected reviewed configuration. Only the explicit regional mode resolves a validated job-owned bootstrap endpoint; public dispatch input cannot select it.
 func newWorkflowOIDC(p deploymentPolicy, origin string, get func(string) string) (*workflowOIDC, error) {
 	settings, e := validateDeploymentSettings(p, get)
 	if e != nil {
 		return nil, errReceiver
 	}
-	return workflowOIDCAt(origin, get("ACTIONS_ID_TOKEN_REQUEST_URL"), get("ACTIONS_ID_TOKEN_REQUEST_TOKEN"), settings.Audience, false)
+	endpoint := get("ACTIONS_ID_TOKEN_REQUEST_URL")
+	resolved, e := reviewedIssuanceOrigin(origin, endpoint)
+	if e != nil {
+		return nil, errReceiver
+	}
+	return workflowOIDCAt(resolved, endpoint, get("ACTIONS_ID_TOKEN_REQUEST_TOKEN"), settings.Audience, false)
 }
 
 // workflowOIDCAt accepts loopback only in package fixtures; production pins HTTPS and exact reviewed origin.

@@ -1,13 +1,14 @@
-fix(publishing): repair OIDC responses and runtime source pins
+fix(publishing): handle job-assigned GitHub OIDC bootstrap hosts
 
-- Accept strict bounded optional count metadata without weakening token or duplicate checks.
-- Bind original build source and reviewed executable source to separate protected policy pins.
-- Preserve complete artifact validation and one-use receiver/Pages authority.
-- Add closed failure phases, boolean-only identity diagnostics and bounded acknowledgement settling.
-- Cover split runtime exchange, workflow substitutions and canonical cross-stack requests.
+- Add an explicit protected-policy option for bounded numbered GitHub East US hosts.
+- Preserve exact-origin legacy behavior and reject alternate hosts, ports and query overrides.
+- Validate runtime context and bootstrap metadata before reading the runner credential.
+- Retain independent CMS signed identity, artifact pins and one-use publishing authority.
+- Cover observed hosts, substitutions, source guards and protected policy file handling.
+- Document fresh identity evidence and the separate hosted adoption gates.
 
 Tag: none
-Phase: bounded runtime compatibility repair; exact-source CI and hosted adoption pending
+Phase: Astro bootstrap compatibility repair; exact-source CI and hosted adoption pending
 
 Tags:
 - Type: #fix, #publishing

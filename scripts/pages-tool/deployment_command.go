@@ -23,7 +23,8 @@ type deploymentPolicyFile struct {
 	HeadSHA        string `json:"head_sha"`
 	ReceiverOrigin string `json:"receiver_origin"`
 	Audience       string `json:"audience"`
-	IssuerOrigin   string `json:"issuer_origin"`
+	// IssuerOrigin selects an exact bootstrap origin or the documented protected regional mode; it is not the signed-token issuer.
+	IssuerOrigin string `json:"issuer_origin"`
 	// ArtifactHeadSHA independently pins retained build code when the reviewed runtime changes.
 	ArtifactHeadSHA string `json:"artifact_head_sha,omitempty"`
 }

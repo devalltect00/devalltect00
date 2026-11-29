@@ -15,11 +15,14 @@ import (
 
 // TestDeploymentCommand validates argument/file/policy safety and keeps output constant after successful reporting.
 func TestDeploymentCommand(t *testing.T) {
-	for _, kind := range []string{"valid", "split", "split-artifact", "split-runtime", "disabled", "unknown-flag", "duplicate-flag", "missing-flag", "digest", "unknown-policy", "duplicate-policy", "scope", "settings", "missing-file", "directory", "empty", "oversize", "bad-candidate", "bad-upload", "runner-error", "bad-report", "output-error"} {
+	for _, kind := range []string{"valid", "bootstrap-policy", "split", "split-artifact", "split-runtime", "disabled", "unknown-flag", "duplicate-flag", "missing-flag", "digest", "unknown-policy", "duplicate-policy", "scope", "settings", "missing-file", "directory", "empty", "oversize", "bad-candidate", "bad-upload", "runner-error", "bad-report", "output-error"} {
 		t.Run(kind, func(t *testing.T) {
 			r, candidate, uploaded := receiverFixture(t)
 			policy, values := runtimeFixture(r)
 			file := deploymentPolicyFile{1, "astro-protected-runtime-policy-v1", policy.Repository, policy.RepositoryID, policy.WorkflowRef, policy.HeadSHA, policy.ReceiverOrigin, policy.Audience, "https://runner.actions.githubusercontent.com", ""}
+			if kind == "bootstrap-policy" {
+				file.IssuerOrigin = githubEastUSBootstrap
+			}
 			if strings.HasPrefix(kind, "split") {
 				r.RuntimeHeadSHA = strings.Repeat("b", 40)
 				file.ArtifactHeadSHA = r.Stage.HeadSHA
@@ -120,7 +123,7 @@ func TestDeploymentCommand(t *testing.T) {
 				return senderOutcome{Report: receiverReport{Scope: scope}}, nil
 			}
 			e := deploymentCommandWith(args, read, output, run)
-			if (e == nil) != (kind == "valid" || kind == "split") {
+			if (e == nil) != (kind == "valid" || kind == "bootstrap-policy" || kind == "split") {
 				t.Fatal("unsafe command outcome", e)
 			}
 			if e != nil && e != errReceiver {
@@ -129,10 +132,10 @@ func TestDeploymentCommand(t *testing.T) {
 			if kind == "valid" && !strings.HasPrefix(buffer.String(), "Exact Pages operation reported.") {
 				t.Fatal("success output")
 			}
-			if kind != "valid" && kind != "split" && kind != "output-error" && buffer.Len() != 0 {
+			if kind != "valid" && kind != "bootstrap-policy" && kind != "split" && kind != "output-error" && buffer.Len() != 0 {
 				t.Fatal("failure output leak")
 			}
-			expected := kind == "valid" || kind == "split" || kind == "bad-candidate" || kind == "bad-upload" || kind == "runner-error" || kind == "bad-report" || kind == "output-error"
+			expected := kind == "valid" || kind == "bootstrap-policy" || kind == "split" || kind == "bad-candidate" || kind == "bad-upload" || kind == "runner-error" || kind == "bad-report" || kind == "output-error"
 			if (calls == 1) != expected {
 				t.Fatal("runner reached before preflight", calls)
 			}

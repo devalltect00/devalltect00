@@ -1,0 +1,16 @@
+fix(publishing): repair OIDC responses and runtime source pins
+
+- Accept strict bounded optional count metadata without weakening token or duplicate checks.
+- Bind original build source and reviewed executable source to separate protected policy pins.
+- Preserve complete artifact validation and one-use receiver/Pages authority.
+- Add closed failure phases, boolean-only identity diagnostics and bounded acknowledgement settling.
+- Cover split runtime exchange, workflow substitutions and canonical cross-stack requests.
+
+Tag: none
+Phase: bounded runtime compatibility repair; exact-source CI and hosted adoption pending
+
+Tags:
+- Type: #fix, #publishing
+- Platform: #golang, #astro, #github
+- Content: #security, #compatibility, #tests, #documentation
+- Delivery: #checkpoint, #untagged

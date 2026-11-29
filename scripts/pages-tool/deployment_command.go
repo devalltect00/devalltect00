@@ -8,6 +8,7 @@ import (
 	jsonv2 "encoding/json/v2"
 	"io"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -23,6 +24,8 @@ type deploymentPolicyFile struct {
 	ReceiverOrigin string `json:"receiver_origin"`
 	Audience       string `json:"audience"`
 	IssuerOrigin   string `json:"issuer_origin"`
+	// ArtifactHeadSHA independently pins retained build code when the reviewed runtime changes.
+	ArtifactHeadSHA string `json:"artifact_head_sha,omitempty"`
 }
 
 // readDeploymentFile refuses leaf links/non-files and verifies the opened file identity before bounded reading.
@@ -119,8 +122,19 @@ func loadDeploymentPolicy(flags map[string]string, get func(string) string) (dep
 	if _, e = validateDeploymentSettings(policy, get); e != nil {
 		return deploymentPolicy{}, deploymentPolicyFile{}, nil, errReceiver
 	}
+	if file.ArtifactHeadSHA != "" && (!regexp.MustCompile(`^[a-f0-9]{40}$`).MatchString(file.ArtifactHeadSHA) || file.ArtifactHeadSHA == file.HeadSHA) {
+		return deploymentPolicy{}, deploymentPolicyFile{}, nil, errReceiver
+	}
 	request, e := readDeploymentFile(flags["--request"], 12288)
 	if e != nil {
+		return deploymentPolicy{}, deploymentPolicyFile{}, nil, errReceiver
+	}
+	parsed, err := ParseDeployRequest(request)
+	artifactHead := file.HeadSHA
+	if file.ArtifactHeadSHA != "" {
+		artifactHead = file.ArtifactHeadSHA
+	}
+	if err != nil || parsed.RuntimeSHA() != file.HeadSHA || parsed.Stage.HeadSHA != artifactHead {
 		return deploymentPolicy{}, deploymentPolicyFile{}, nil, errReceiver
 	}
 	return policy, file, request, nil

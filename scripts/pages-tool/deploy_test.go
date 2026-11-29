@@ -127,4 +127,19 @@ func TestCompiledDeployReceiver(t *testing.T) {
 	if e = verifyDeploymentInput(context.Background(), r, candidate, uploaded); e != nil {
 		t.Fatal(e)
 	}
+	splitRaw, e := read(root+"/deployment-request-split.json", 12288)
+	if e != nil {
+		t.Fatal(e)
+	}
+	split, e := ParseDeployRequest(splitRaw)
+	if e != nil || split.RuntimeSHA() == split.Stage.HeadSHA || split.Stage != r.Stage || split.Evidence != r.Evidence {
+		t.Fatal("cross-stack split source", e)
+	}
+	canonical, _ := json.Marshal(split)
+	if string(canonical) != string(splitRaw) {
+		t.Fatal("cross-stack canonical request/hash drift")
+	}
+	if e = verifyDeploymentInput(context.Background(), split, candidate, uploaded); e != nil {
+		t.Fatal(e)
+	}
 }

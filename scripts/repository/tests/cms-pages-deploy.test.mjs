@@ -73,6 +73,10 @@ test("pre-checkout guard pins reviewed policy and correlation and refuses substi
     .join("\n");
   for (const kind of [
     "valid",
+    "split",
+    "split-artifact",
+    "split-runtime",
+    "split-unreviewed",
     "pin",
     "identity",
     "code",
@@ -114,6 +118,24 @@ test("pre-checkout guard pins reviewed policy and correlation and refuses substi
         GITHUB_REF: "refs/heads/main",
         GITHUB_RUN_ATTEMPT: "1",
       };
+      if (kind.startsWith("split")) {
+        const reviewed = JSON.parse(policy);
+        reviewed.artifact_head_sha = sha;
+        reviewed.head_sha = "b".repeat(40);
+        const request = JSON.parse(env.CMS_DEPLOYMENT_REQUEST);
+        request.runtime_head_sha = reviewed.head_sha;
+        env.GITHUB_SHA = reviewed.head_sha;
+        env.GITHUB_WORKFLOW_SHA = reviewed.head_sha;
+        if (kind === "split-artifact") request.stage.head_sha = "c".repeat(40);
+        if (kind === "split-runtime") request.runtime_head_sha = "c".repeat(40);
+        if (kind === "split-unreviewed") delete reviewed.artifact_head_sha;
+        policy = JSON.stringify(reviewed);
+        env.CMS_REVIEWED_POLICY = policy;
+        env.CMS_POLICY_SHA256 = createHash("sha256")
+          .update(policy)
+          .digest("hex");
+        env.CMS_DEPLOYMENT_REQUEST = JSON.stringify(request);
+      }
       const patch = {
         pin: "CMS_POLICY_SHA256",
         identity: "CMS_DEPLOYMENT_ID",
@@ -133,7 +155,7 @@ test("pre-checkout guard pins reviewed policy and correlation and refuses substi
         windowsHide: true,
         timeout: 15000,
       });
-      if (kind === "valid") {
+      if (kind === "valid" || kind === "split") {
         assert.equal(result.status, 0, result.stderr);
         assert.equal(
           readFileSync(join(root, "cms-pages-deploy", "policy.json"), "utf8"),
@@ -156,4 +178,16 @@ test("pre-checkout guard pins reviewed policy and correlation and refuses substi
       rmSync(target, { recursive: true, force: true });
     }
   }
+});
+
+test("protected runtime waits through the bounded dispatch-acknowledgement window without retrying writes", () => {
+  assert.match(
+    workflow,
+    /Allow original dispatch acknowledgement to settle\s+run: sleep 15/,
+  );
+  assert.ok(
+    workflow.indexOf("run: sleep 15") <
+      workflow.indexOf("Acquire exact artifacts"),
+  );
+  assert.doesNotMatch(workflow, /retry|until |while /);
 });

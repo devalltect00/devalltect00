@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"crypto/tls"
+	"encoding/json"
 	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
@@ -88,10 +89,32 @@ func (c *workflowOIDC) acquire(ctx context.Context) (string, error) {
 	if e != nil || len(raw) > 32768 {
 		return "", errReceiver
 	}
-	var token struct {
-		Value string `json:"value"`
+	if ctx.Err() != nil {
+		return "", errReceiver
 	}
-	if jsonv2.Unmarshal(raw, &token, jsonv2.RejectUnknownMembers(true)) != nil || len(token.Value) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token.Value) || ctx.Err() != nil {
+	return parseWorkflowToken(raw)
+}
+
+// parseWorkflowToken requires one compact token, with optional bounded count metadata only.
+// Count is not permission or a length assertion. Unknown/duplicate/type/size failures stay closed.
+func parseWorkflowToken(raw []byte) (string, error) {
+	if len(raw) == 0 || len(raw) > 32768 {
+		return "", errReceiver
+	}
+	var token struct {
+		Value string          `json:"value"`
+		Count json.RawMessage `json:"count,omitempty"`
+	}
+	if jsonv2.Unmarshal(raw, &token, jsonv2.RejectUnknownMembers(true)) != nil {
+		return "", errReceiver
+	}
+	if len(token.Count) > 0 {
+		var count int64
+		if string(token.Count) == "null" || jsonv2.Unmarshal(token.Count, &count) != nil || count < 0 || count > 32768 {
+			return "", errReceiver
+		}
+	}
+	if len(token.Value) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token.Value) {
 		return "", errReceiver
 	}
 	return token.Value, nil

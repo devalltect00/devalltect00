@@ -96,7 +96,7 @@ func (x *receiverExchange) reportVerified(ctx context.Context, r DeployRequest, 
 
 // localValid rejects invalid content/context before egress; public content is never authentication authority.
 func (x *receiverExchange) localValid(ctx context.Context, r DeployRequest, candidate, uploaded []byte, token string) bool {
-	if x.client == nil || len(token) == 0 || len(token) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token) || r.Stage.HeadSHA != x.client.config.HeadSHA || x.client.config.RunID == r.RunID || x.client.config.RunID == r.Stage.RunID {
+	if x.client == nil || len(token) == 0 || len(token) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token) || r.RuntimeSHA() != x.client.config.HeadSHA || x.client.config.RunID == r.RunID || x.client.config.RunID == r.Stage.RunID {
 		return false
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)

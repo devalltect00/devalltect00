@@ -98,6 +98,25 @@ class PreflightTests(unittest.TestCase):
         self.assertNotIn(token,json.dumps(result))
         self.assertNotIn(env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"],json.dumps(result))
 
+    def test_issuance_shape_metadata_never_discloses_unknown_values(self):
+        """Only fixed booleans describe the provider envelope; neither names nor values escape."""
+        for extra,has_count,valid,unknown in [
+            ({},False,True,False),({"count":123},True,True,False),
+            ({"count":"private-count-canary"},True,False,False),
+            ({"private-field-canary":"private-value-canary"},False,True,True),
+        ]:
+            token=jwt()
+            def fetch(url,bearer=None):
+                """Return synthetic issuance data or public fixture keys."""
+                return dict(value=token,**extra) if bearer is not None else self.keys
+            result=PREFLIGHT.collect(environment(),fetch=fetch,now=NOW)
+            self.assertEqual(result["issuance_has_count"],has_count)
+            self.assertEqual(result["issuance_count_valid"],valid)
+            self.assertEqual(result["issuance_has_unrecognized_fields"],unknown)
+            encoded=json.dumps(result)
+            for secret in [token,"private-count-canary","private-field-canary","private-value-canary"]:
+                self.assertNotIn(secret,encoded)
+
     def test_wrong_claims_and_time_fail_closed(self):
         for key,value in [("iss","https://foreign.example"),("aud","foreign"),("sub","repo:foreign"),
                           ("sha","b"*40),("workflow_sha","b"*40),("run_id","78"),

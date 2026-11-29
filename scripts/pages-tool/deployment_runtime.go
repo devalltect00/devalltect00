@@ -13,6 +13,8 @@ type deploymentRuntime struct {
 	policy       deploymentPolicy
 	issuerOrigin string
 	spent        atomic.Bool
+	// phase contains only source-defined constants; no credential, endpoint or provider diagnostic is stored.
+	phase string
 }
 
 // deploymentClients groups concrete fixed-origin adapters for one run and owns their idle socket cleanup.
@@ -78,7 +80,7 @@ func (d *deploymentRuntime) runWith(ctx context.Context, raw, candidate, uploade
 		return out, errReceiver
 	}
 	request, e := ParseDeployRequest(raw)
-	if e != nil || request.Stage.HeadSHA != settings.Receiver.HeadSHA || settings.Receiver.RunID == request.RunID || settings.Receiver.RunID == request.Stage.RunID || len(candidate) > MaxArchive || len(uploaded) > MaxDeployWrapper {
+	if e != nil || request.RuntimeSHA() != settings.Receiver.HeadSHA || settings.Receiver.RunID == request.RunID || settings.Receiver.RunID == request.Stage.RunID || len(candidate) > MaxArchive || len(uploaded) > MaxDeployWrapper {
 		return out, errReceiver
 	}
 	candidate = append([]byte(nil), candidate...)
@@ -86,6 +88,7 @@ func (d *deploymentRuntime) runWith(ctx context.Context, raw, candidate, uploade
 	if verifyDeploymentInput(ctx, request, candidate, uploaded) != nil || ctx.Err() != nil {
 		return out, errReceiver
 	}
+	d.phase = "RUNTIME_CLIENTS"
 	clients, e := build(d.policy, d.issuerOrigin, settings, planFor(request, settings.Receiver.RunID), get)
 	if e != nil {
 		clients.close()
@@ -95,10 +98,13 @@ func (d *deploymentRuntime) runWith(ctx context.Context, raw, candidate, uploade
 	if clients.issuer == nil || clients.receiver == nil || clients.creator == nil {
 		return out, errReceiver
 	}
+	d.phase = "OIDC_ISSUANCE"
 	token, e := clients.issuer.acquire(ctx)
 	if e != nil {
 		return out, errReceiver
 	}
 	sender := protectedSender{receiver: clients.receiver, creator: clients.creator}
-	return sender.send(ctx, request, candidate, uploaded, token, clients.issuer.acquire)
+	out, e = sender.send(ctx, request, candidate, uploaded, token, clients.issuer.acquire)
+	d.phase = sender.phase
+	return out, e
 }

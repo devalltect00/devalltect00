@@ -72,7 +72,7 @@ func (d receiverDecision) validFor(r DeployRequest, run string, now time.Time) b
 // No retry, redirect, workflow dispatch, extraction, file write or Pages call occurs. Lost replies fail closed.
 func (c *receiverClient) authorizeVerified(ctx context.Context, r DeployRequest, candidate, uploaded []byte, token string) (receiverDecision, error) {
 	fail := func() (receiverDecision, error) { return receiverDecision{}, errReceiver }
-	if len(token) == 0 || len(token) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token) || r.Stage.HeadSHA != c.config.HeadSHA || c.config.RunID == r.RunID || c.config.RunID == r.Stage.RunID {
+	if len(token) == 0 || len(token) > 16384 || !regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$`).MatchString(token) || r.RuntimeSHA() != c.config.HeadSHA || c.config.RunID == r.RunID || c.config.RunID == r.Stage.RunID {
 		return fail()
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)

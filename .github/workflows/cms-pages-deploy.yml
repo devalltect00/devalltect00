@@ -61,7 +61,8 @@ jobs:
               request = json.loads(request_raw, object_pairs_hook=unique)
               identity = os.environ['CMS_DEPLOYMENT_ID']
               if not re.fullmatch('[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}', identity): raise ValueError()
-              if request['request_id'] != identity or request['stage']['head_sha'] != os.environ['GITHUB_SHA']: raise ValueError()
+              if request['request_id'] != identity or request.get('runtime_head_sha', request['stage']['head_sha']) != os.environ['GITHUB_SHA']: raise ValueError()
+              if request['stage']['head_sha'] != policy.get('artifact_head_sha', policy['head_sha']): raise ValueError()
               if policy['head_sha'] != os.environ['GITHUB_SHA'] or policy['head_sha'] != os.environ['GITHUB_WORKFLOW_SHA']: raise ValueError()
               if policy['repository'] != os.environ['GITHUB_REPOSITORY'] or policy['repository_id'] != os.environ['GITHUB_REPOSITORY_ID']: raise ValueError()
               if policy['workflow_ref'] != os.environ['GITHUB_WORKFLOW_REF'] or os.environ['GITHUB_REF'] != 'refs/heads/main' or os.environ['GITHUB_RUN_ATTEMPT'] != '1': raise ValueError()
@@ -80,6 +81,10 @@ jobs:
         with:
           go-version-file: scripts/pages-tool/go.mod
           cache: false
+      # Dispatch may start a job before its acknowledgement is persisted.
+      # Allow the existing 10s POST + 3s SQL cleanup window to settle; receiver SQL remains authoritative.
+      - name: Allow original dispatch acknowledgement to settle
+        run: sleep 15
       - name: Acquire exact artifacts and execute the guarded one-shot receiver
         shell: bash
         env:

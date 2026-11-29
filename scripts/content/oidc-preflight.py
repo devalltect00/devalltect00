@@ -236,6 +236,9 @@ def collect(env, fetch=network_json, now=None):
         raise PreflightError("PUBLIC_KEYS_REQUEST_FAILED") from None
     report = observed_identity(issued.get("value"), keys, expected, run, time.time() if now is None else now)
     report["issuer_origin"] = origin
+    report["issuance_has_count"] = "count" in issued
+    report["issuance_count_valid"] = ("count" not in issued or type(issued["count"]) is int and 0 <= issued["count"] <= 32768)
+    report["issuance_has_unrecognized_fields"] = any(key not in ("count", "value") for key in issued)
     return report
 
 

@@ -3,6 +3,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"strings"
 	"time"
@@ -31,23 +32,28 @@ func runWorkflowDeployment(args []string, get func(string) string, output io.Wri
 		return errReceiver
 	}
 	settings, e := validateDeploymentSettings(policy, get)
-	if e != nil || request.Stage.HeadSHA != settings.Receiver.HeadSHA || settings.Receiver.RunID == request.RunID || settings.Receiver.RunID == request.Stage.RunID {
+	if e != nil || request.RuntimeSHA() != settings.Receiver.HeadSHA || settings.Receiver.RunID == request.RunID || settings.Receiver.RunID == request.Stage.RunID {
 		return errReceiver
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 135*time.Second)
 	defer cancel()
-	source, e := newDeploymentAcquirer(settings, get)
+	artifactSettings := settings
+	artifactSettings.Receiver.HeadSHA = request.Stage.HeadSHA
+	source, e := newDeploymentAcquirer(artifactSettings, get)
 	if e != nil {
 		return errReceiver
 	}
 	defer source.close()
 	candidate, uploaded, e := source.acquire(ctx, request)
 	if e != nil {
-		return errReceiver
+		return fmt.Errorf("%w: ARTIFACT_ACQUISITION", errReceiver)
 	}
 	runtime := deploymentRuntime{policy: policy, issuerOrigin: file.IssuerOrigin}
 	result, e := runtime.run(ctx, raw, candidate, uploaded, get)
 	if e != nil || result.Report.Scope != "astro-pages-operation-report-v1" {
+		if runtime.phase != "" {
+			return fmt.Errorf("%w: %s", errReceiver, runtime.phase)
+		}
 		return errReceiver
 	}
 	_, e = io.WriteString(output, "Exact Pages operation reported. Completion and ordering hold remain unchanged.\n")

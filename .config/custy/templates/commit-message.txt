@@ -1,16 +1,16 @@
-fix(publishing): accept bounded opaque GitHub installation credentials
+fix(publishing): repair OIDC responses and runtime source pins
 
-- Share provider-token header validation across staging, acquisition and Pages creation.
-- Support modern longer installation credentials without decoding their claims.
-- Preserve finite size, injection rejection, fixed origins and existing authorization fences.
-- Add synthetic format, boundary and three-client regression coverage.
-- Document local verification and the separate guarded hosted source-repin requirement.
+- Accept strict bounded optional count metadata without weakening token or duplicate checks.
+- Bind original build source and reviewed executable source to separate protected policy pins.
+- Preserve complete artifact validation and one-use receiver/Pages authority.
+- Add closed failure phases, boolean-only identity diagnostics and bounded acknowledgement settling.
+- Cover split runtime exchange, workflow substitutions and canonical cross-stack requests.
 
 Tag: none
-Phase: Astro token compatibility checkpoint; hosted adoption remains gated
+Phase: bounded runtime compatibility repair; exact-source CI and hosted adoption pending
 
 Tags:
 - Type: #fix, #publishing
-- Platform: #golang, #github, #astro
-- Content: #compatibility, #security, #tests
+- Platform: #golang, #astro, #github
+- Content: #security, #compatibility, #tests, #documentation
 - Delivery: #checkpoint, #untagged

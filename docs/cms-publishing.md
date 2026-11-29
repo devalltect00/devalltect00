@@ -1,5 +1,7 @@
 # Astro protected publishing and completion
 
+See [the runtime/artifact source repair](cms-runtime-sources.md) for the optional separately reviewed runtime pin and its unchanged history/authority boundary.
+
 Current implementation, 9 November 2026. This guide supersedes earlier local-only
 deployment prerequisites; their dated evidence remains historical. Source and
 local tests do not prove a hosted rollout. No repository variable, environment,

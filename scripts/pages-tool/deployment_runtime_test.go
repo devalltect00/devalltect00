@@ -16,9 +16,12 @@ import (
 
 // TestDeploymentRuntimeExchange joins guarded configuration, real local issuance, admission, creation and reporting.
 func TestDeploymentRuntimeExchange(t *testing.T) {
-	for _, kind := range []string{"valid", "issuance", "candidate", "upload", "cancelled", "authorize", "admission", "expired", "foreign-plan", "status", "redirect", "lost", "mime", "encoding", "large", "ack-id", "ack-url", "ack-duplicate", "fresh-token", "report", "report-plan"} {
+	for _, kind := range []string{"valid", "split", "issuance", "candidate", "upload", "cancelled", "authorize", "admission", "expired", "foreign-plan", "status", "redirect", "lost", "mime", "encoding", "large", "ack-id", "ack-url", "ack-duplicate", "fresh-token", "report", "report-plan"} {
 		t.Run(kind, func(t *testing.T) {
 			r, candidate, uploaded := receiverFixture(t)
+			if kind == "split" {
+				r.RuntimeHeadSHA = strings.Repeat("b", 40)
+			}
 			plan := planFor(r, "999")
 			var issued atomic.Int32
 			var phase atomic.Int32
@@ -134,7 +137,7 @@ func TestDeploymentRuntimeExchange(t *testing.T) {
 				json.NewEncoder(w).Encode(ack)
 			}))
 			defer provider.Close()
-			receiver, e := receiverClientWithOrigin(receiverConfig{cms.URL, "999", r.Stage.HeadSHA, "refs/heads/main", "1"}, true)
+			receiver, e := receiverClientWithOrigin(receiverConfig{cms.URL, "999", r.RuntimeSHA(), "refs/heads/main", "1"}, true)
 			if e != nil {
 				t.Fatal(e)
 			}
@@ -152,14 +155,14 @@ func TestDeploymentRuntimeExchange(t *testing.T) {
 						w.WriteHeader(503)
 						return
 					}
-					fmt.Fprint(w, `{"value":"original.fixture.token"}`)
+					fmt.Fprint(w, `{"count":22,"value":"original.fixture.token"}`)
 				} else {
 					fresh.Add(1)
 					if kind == "fresh-token" {
 						w.WriteHeader(503)
 						return
 					}
-					fmt.Fprint(w, `{"value":"fresh.fixture.token"}`)
+					fmt.Fprint(w, `{"count":19,"value":"fresh.fixture.token"}`)
 				}
 			}))
 			defer issuerServer.Close()
@@ -168,6 +171,11 @@ func TestDeploymentRuntimeExchange(t *testing.T) {
 				t.Fatal(e)
 			}
 			policy, values := runtimeFixture(r)
+			if kind == "split" {
+				policy.HeadSHA = r.RuntimeSHA()
+				values["GITHUB_WORKFLOW_SHA"] = r.RuntimeSHA()
+				values["GITHUB_SHA"] = r.RuntimeSHA()
+			}
 			runtime := deploymentRuntime{policy: policy, issuerOrigin: "https://runner.actions.githubusercontent.com"}
 			builds := 0
 			factory := func(p deploymentPolicy, o string, settings deploymentSettings, actual receiverPlan, get func(string) string) (deploymentClients, error) {
@@ -197,7 +205,7 @@ func TestDeploymentRuntimeExchange(t *testing.T) {
 				cancel()
 			}
 			out, e := runtime.runWith(ctx, raw, candidate, uploaded, read, factory)
-			if (e == nil) != (kind == "valid") {
+			if (e == nil) != (kind == "valid" || kind == "split") {
 				t.Fatalf("unexpected outcome %v", e)
 			}
 			if (builds == 0) != (kind == "candidate" || kind == "upload" || kind == "cancelled") {
@@ -214,7 +222,7 @@ func TestDeploymentRuntimeExchange(t *testing.T) {
 			if creates.Load() != wantCreate {
 				t.Fatal("create count", creates.Load(), wantCreate)
 			}
-			validAck := kind == "valid" || kind == "fresh-token" || kind == "report" || kind == "report-plan"
+			validAck := kind == "valid" || kind == "split" || kind == "fresh-token" || kind == "report" || kind == "report-plan"
 			if (len(out.Acknowledgement) > 0) != validAck || (fresh.Load() == 1) != validAck {
 				t.Fatal("ack/token callback boundary")
 			}

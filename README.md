@@ -68,7 +68,7 @@ Explore selected projects, experiments, and the ideas behind the tools I build.
 ### Data
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Cmongodb%2C&amp;theme=dark">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Cmongodb&amp;theme=dark">
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Cmongodb&amp;theme=light">
   <img src="https://skillicons.dev/icons?i=mysql%2Cpostgres%2Cmongodb&amp;theme=light" alt="MySQL, PostgreSQL, and MongoDB">
 </picture>

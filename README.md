@@ -26,7 +26,7 @@ Explore selected projects, experiments, and the ideas behind the tools I build.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cjs%2Cts%2Cgo%2Cphp%2Cjava%2Ccpp%2Ccs%2Cdart&amp;theme=dark">
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Cjs%2Cts%2Cgo%2Cphp%2Cjava%2Ccpp%2Ccs%2Cdart&amp;theme=light">
-  <img src="https://skillicons.dev/icons?i=python%2Cjs%2Cts%2Cgo%2Cphp%2Cjava%2Ccpp%2Ccs&amp;theme=light" alt="Python, JavaScript, TypeScript, Go, PHP, Java, C++, C#, and Dart">
+  <img src="https://skillicons.dev/icons?i=python%2Cjs%2Cts%2Cgo%2Cphp%2Cjava%2Ccpp%2Ccs%2Cdart&amp;theme=light" alt="Python, JavaScript, TypeScript, Go, PHP, Java, C++, C#, and Dart">
 </picture>
 
 ### Frontend and mobile
@@ -34,7 +34,7 @@ Explore selected projects, experiments, and the ideas behind the tools I build.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cnextjs%2Ctailwind%2Csass%2Cvite%2Castro%2Cflutter&amp;theme=dark">
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react%2Cnextjs%2Ctailwind%2Csass%2Cvite%2Castro%2Cflutter&amp;theme=light">
-  <img src="https://skillicons.dev/icons?i=react%2Cnextjs%2Ctailwind%2Csass%2Cvite%2Castro&amp;theme=light" alt="React, React Native, Next.js, Tailwind CSS, Sass, Vite, Astro, and Flutter">
+  <img src="https://skillicons.dev/icons?i=react%2Cnextjs%2Ctailwind%2Csass%2Cvite%2Castro%2Cflutter&amp;theme=light" alt="React, React Native, Next.js, Tailwind CSS, Sass, Vite, Astro, and Flutter">
 </picture>
 
 <sub>Building web interfaces with React and cross-platform applications with React Native.</sub>
@@ -44,7 +44,7 @@ Explore selected projects, experiments, and the ideas behind the tools I build.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flask%2Cfastapi%2Claravel%2Cnodejs%2Cexpress%2Cdjango&amp;theme=dark">
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=flask%2Cfastapi%2Claravel%2Cnodejs%2Cexpress%2Cdjango&amp;theme=light">
-  <img src="https://skillicons.dev/icons?i=flask%2Cfastapi%2Claravel%2Cnodejs%2Cdjango&amp;theme=light" alt="Flask, FastAPI, Laravel, Node.js, Express.js, and Django">
+  <img src="https://skillicons.dev/icons?i=flask%2Cfastapi%2Claravel%2Cnodejs%2Cexpress%2Cdjango&amp;theme=light" alt="Flask, FastAPI, Laravel, Node.js, Express.js, and Django">
 </picture>
 &nbsp;
 <img src="https://cdn.simpleicons.org/scrapy/60A839" width="48" height="48" alt="Scrapy" title="Scrapy">
@@ -76,18 +76,12 @@ Explore selected projects, experiments, and the ideas behind the tools I build.
 ### Platform, delivery, documentation, and design
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Ckubernetes%2Cfigma%2Carduino%2Craspberrypi&amp;theme=dark">
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Ckubernetes%2Cfigma%2Carduino%2Craspberrypi&amp;theme=light">
-  <img src="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Cfigma%2Carduino&amp;theme=light" alt="Docker, Git, GitHub, GitLab, Linux, Kubernetes, Figma, Arduino, and Raspberry Pi">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Ckubernetes%2Caws%2Cfigma%2Carduino%2Craspberrypi&amp;theme=dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Ckubernetes%2Caws%2Cfigma%2Carduino%2Craspberrypi&amp;theme=light">
+  <img src="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Ckubernetes%2Caws%2Cfigma%2Carduino%2Craspberrypi&amp;theme=light" alt="Docker, Git, GitHub, GitLab, Linux, Kubernetes, AWS, Figma, Arduino, and Raspberry Pi">
 </picture>
 &nbsp;
 <img src="https://cdn.simpleicons.org/docusaurus/3ECC5F" width="48" height="48" alt="Docusaurus" title="Docusaurus">
-&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws&amp;theme=dark">
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws&amp;theme=light">
-  <img src="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgitlab%2Clinux%2Cfigma%2Carduino&amp;theme=light" alt="AWS">
-</picture>
 
 <sub>Also working with Docker Compose, GitHub CLI, and GitLab CLI.</sub>
 
